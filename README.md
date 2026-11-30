@@ -1,125 +1,186 @@
-# 🎙️ MarriyamCare: AI Skincare Voice Assistant
+<div align="center">
 
-An AI voice assistant that **talks like a real human**. Meet **Marriyam**, a friendly skincare sales and support assistant who listens to your skin concerns, recommends the right products with prices, and builds a skincare routine for you, all through a natural voice conversation in your browser.
+# MarriyamCare AI Voice Assistant
 
-🔗 **Live Demo:** [Try it here](https://your-app-name.azurestaticapps.net)
+**A real-time, human-like voice assistant for skincare consultation and product recommendations**
 
-![MarriyamCare Screenshot](screenshot.png)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-d9778f?style=for-the-badge)](https://red-field-00d826310.8.azurestaticapps.net/)
+![Vapi](https://img.shields.io/badge/Vapi-Voice%20AI-6c47ff?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Azure](https://img.shields.io/badge/Azure-Static%20Web%20Apps-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 
----
+![MarriyamCare Screenshot](screenshot.jpg)
 
-## ✨ Features
-
-- 🎙️ **Real-time voice conversation**: talk naturally, just like a phone call
-- 🧠 **Human-like AI**: fast replies, lets you interrupt, natural speech
-- 💬 **Live transcript**: see the conversation as it happens
-- 🌸 **Animated voice orb**: glows and moves with Marriyam's voice
-- 🔇 **Mute / unmute** during calls
-- 🛍️ **Product sidebar**: bestselling skincare products with prices
-- 📱 **Responsive design**: works on desktop and mobile
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## Overview
 
-| Technology | Purpose |
+**MarriyamCare AI Voice Assistant** is a browser-based conversational voice agent that lets customers speak naturally with *Marriyam*, an AI skincare consultant. The assistant identifies the customer's skin type and concerns, recommends suitable products with pricing, and suggests a personalized skincare routine through a low-latency, human-like voice conversation.
+
+The project is built with **Vapi** for real-time voice AI and deployed on **Azure Static Web Apps** with a CI/CD pipeline powered by **GitHub Actions**.
+
+**Live Application:** [red-field-00d826310.8.azurestaticapps.net](https://red-field-00d826310.8.azurestaticapps.net/)
+
+---
+
+## Key Features
+
+- **Real-time voice conversation**: natural two-way speech with sub-second response times
+- **Human-like interaction**: supports interruptions, natural pauses, and conversational turn-taking
+- **Personalized recommendations**: product suggestions based on skin type and concerns
+- **Live transcript**: real-time display of the conversation for both user and assistant
+- **Voice-reactive UI**: animated visual indicator that responds to the assistant's voice volume
+- **Call controls**: start, end, and mute functionality
+- **Product catalog**: sidebar showing featured products with pricing
+- **Responsive design**: optimized for desktop and mobile devices
+
+---
+
+## Architecture
+
+```
+┌──────────────────┐        WebRTC         ┌───────────────────────────────┐
+│     Browser      │ ────────────────────▶ │           Vapi Cloud          │
+│                  │                       │                               │
+│  HTML / CSS / JS │                       │  1. Speech-to-Text            │
+│  @vapi-ai/web    │                       │  2. LLM (assistant prompt)    │
+│                  │ ◀──────────────────── │  3. Text-to-Speech            │
+└──────────────────┘   Audio + Events      └───────────────────────────────┘
+         ▲
+         │  Hosted on Azure Static Web Apps (deployed via GitHub Actions)
+```
+
+**Flow:**
+1. The user starts a call, and the `@vapi-ai/web` SDK opens a real-time audio connection to Vapi.
+2. The user's speech is streamed and transcribed into text.
+3. The language model generates a response based on the assistant's system prompt and product knowledge.
+4. The response is synthesized into natural speech and streamed back to the browser.
+5. SDK events (transcripts, speech status, volume levels) update the UI in real time.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
 |---|---|
-| **HTML, CSS, JavaScript** | Frontend UI |
-| **[Vapi](https://vapi.ai)** (`@vapi-ai/web`) | Real-time voice AI (speech-to-text, AI model, text-to-speech) |
-| **Azure Static Web Apps** | Hosting and deployment |
-| **GitHub Actions** | Automatic deployment |
+| Frontend | HTML5, CSS3, JavaScript (ES Modules) |
+| Voice AI | [Vapi](https://vapi.ai) via `@vapi-ai/web` SDK |
+| Hosting | Azure Static Web Apps |
+| CI/CD | GitHub Actions |
 
 ---
 
-## ⚙️ How It Works
-
-```
-🎤 You speak → @vapi-ai/web → Vapi (Speech-to-Text → AI → Text-to-Speech) → 🔊 Marriyam replies
-```
-
-1. You click the mic button and the browser connects to Vapi.
-2. Your voice is streamed live and turned into text.
-3. The AI model (with Marriyam's personality and product knowledge) writes a reply.
-4. The reply is turned into a natural voice and played back, in under a second.
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 marriyamcare-voice-assistant/
-├── index.html    # Page layout
-├── style.css     # Design and animations
-├── app.js        # Vapi voice logic and transcript
-├── config.js     # Vapi public key and assistant ID
+├── .github/
+│   └── workflows/         # Azure Static Web Apps CI/CD workflow
+├── index.html             # Application layout
+├── style.css              # Styling, animations, responsive design
+├── app.js                 # Vapi SDK integration, call logic, UI updates
+├── config.js              # Vapi public key and assistant ID
+├── screenshot.jpg         # Application preview
 └── README.md
 ```
 
 ---
 
-## 🚀 Run Locally
+## Getting Started
 
-1. **Clone the repo**
-   ```bash
-   git clone https://github.com/marriyamjamil/marriyamcare-voice-assistant.git
-   cd marriyamcare-voice-assistant
-   ```
+### Prerequisites
 
-2. **Create a Vapi assistant**
-   - Sign up at [dashboard.vapi.ai](https://dashboard.vapi.ai)
-   - Create an assistant and add the Marriyam system prompt
-   - Copy your **Public Key** and **Assistant ID**
+- A [Vapi](https://dashboard.vapi.ai) account
+- Python 3 (or any static file server)
+- A modern browser with microphone access (Chrome recommended)
 
-3. **Add your keys** in `config.js`
-   ```js
-   export const VAPI_PUBLIC_KEY = "your-public-key";
-   export const VAPI_ASSISTANT_ID = "your-assistant-id";
-   ```
+### Installation
 
-4. **Start a local server**
-   ```bash
-   python -m http.server 5500
-   ```
+**1. Clone the repository**
+```bash
+git clone https://github.com/marriyamjamil/marriyamcare-voice-assistant.git
+cd marriyamcare-voice-assistant
+```
 
-5. Open **http://localhost:5500** and click the mic 🎙️
+**2. Configure the Vapi assistant**
+- Create an assistant in the [Vapi Dashboard](https://dashboard.vapi.ai)
+- Add the system prompt that defines the assistant's persona and product knowledge
+- Copy your **Public Key** and **Assistant ID**
 
-> ⚠️ Only use your **Public Key**. Never share or upload your **Private Key**.
+**3. Add your credentials to `config.js`**
+```js
+export const VAPI_PUBLIC_KEY = "your-public-key";
+export const VAPI_ASSISTANT_ID = "your-assistant-id";
+```
 
----
+**4. Run the application locally**
+```bash
+python -m http.server 5500
+```
 
-## ☁️ Deployment
+Open **http://localhost:5500** in your browser and click the microphone button to start a conversation.
 
-Deployed on **Azure Static Web Apps** with automatic deployment through GitHub Actions. Every push to `main` updates the live site.
-
----
-
-## 🗣️ Try Saying
-
-- *"Hi, I have oily skin and get acne a lot. What should I use?"*
-- *"Which serum is best for dark spots?"*
-- *"I'm new to skincare. Can you give me a simple routine?"*
-- *"What's in the Glow Essentials Kit and how much is it?"*
+> **Note:** Browsers allow microphone access only on `localhost` or HTTPS, so open the app through a local server rather than directly from the file system.
 
 ---
 
-## 🔮 Future Improvements
+## Deployment
 
-- [ ] Place orders by voice
-- [ ] Connect to a real product database
-- [ ] Urdu language support
-- [ ] Save conversation history
+The application is deployed on **Azure Static Web Apps**. A GitHub Actions workflow builds and deploys the site automatically on every push to the `main` branch.
 
----
-
-## ⚠️ Disclaimer
-
-Marriyam gives general skincare guidance, not medical advice. Please see a dermatologist for skin conditions.
+To deploy your own instance:
+1. Fork this repository.
+2. In the Azure Portal, create a **Static Web App** and connect it to your fork.
+3. Set the **App location** to `/` and leave the API and output locations empty.
+4. Azure adds the deployment workflow to your repository automatically.
 
 ---
 
-## 👩‍💻 Author
+## Security
+
+- Only the Vapi **Public Key** is used on the client side; it is designed for browser use.
+- The Vapi **Private Key** is never included in this repository.
+- It is recommended to restrict the public key to the deployed domain in the Vapi dashboard to prevent unauthorized usage.
+
+---
+
+## Example Prompts
+
+- "I have oily skin and frequent breakouts. What do you recommend?"
+- "Which serum is best for dark spots?"
+- "Can you suggest a simple routine for beginners?"
+- "What does the Glow Essentials Kit include, and how much does it cost?"
+
+---
+
+## Roadmap
+
+- [ ] Voice-based order placement
+- [ ] Integration with a product database and inventory API
+- [ ] Multilingual support (Urdu)
+- [ ] Conversation history and analytics
+- [ ] Appointment booking with skincare specialists
+
+---
+
+## Disclaimer
+
+This assistant provides general skincare guidance only and is not a substitute for professional medical advice. Users with skin conditions should consult a certified dermatologist.
+
+---
+
+## Author
 
 **Marriyam Jamil**
-- GitHub: [@marriyamjamil](https://github.com/marriyamjamil)
 
-⭐ If you like this project, give it a star!
+[![GitHub](https://img.shields.io/badge/GitHub-marriyamjamil-181717?style=flat&logo=github)](https://github.com/marriyamjamil)
+
+---
+
+<div align="center">
+
+If you found this project useful, consider giving it a ⭐
+
+</div>
