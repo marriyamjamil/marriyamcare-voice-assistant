@@ -9,7 +9,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Azure](https://img.shields.io/badge/Azure-Static%20Web%20Apps-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 
-![MarriyamCare Screenshot](screenshot.jpg)
+![MarriyamCare Screenshot](screenshot.png)
 
 </div>
 
